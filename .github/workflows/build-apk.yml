@@ -20,7 +20,9 @@ jobs:
           channel: stable
       - name: Generate Android/iOS platform files (v2 embedding)
         working-directory: apps/mobile
-        run: flutter create --platforms=android,ios --org com.smartattend --project-name smartattend_mobile .
+        run: |
+          rm -rf android ios
+          flutter create --platforms=android,ios --org com.smartattend --project-name smartattend_mobile .
       - name: Install dependencies
         working-directory: apps/mobile
         run: flutter pub get
